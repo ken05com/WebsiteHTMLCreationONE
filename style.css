@@ -1,0 +1,227 @@
+* {
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #131314;
+  color: #00b894;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 250px;
+  background: #1B1B1B;
+  color: #00b894;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  z-index: 1000;
+  transition: left 0.3s ease;
+}
+
+.sidebar h2 {
+  margin: 0;
+  margin-bottom: 30px;
+  font-size: 22px;
+  text-align: center;
+  border-bottom: 2px solid #444;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background: #303030;
+}
+
+.sidebar ul li a.logout {
+  color: #ff4d4d;
+}
+
+.sidebar ul li a.logout:hover {
+  background: #3b0d0d;
+  color: white;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  margin-left: 250px;
+  padding: 30px;
+  flex: 1;
+}
+
+.main-content h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.main-content p {
+  font-size: 16px;
+  color: white;
+  line-height: 1.6;
+}
+
+/* ===== Toggle Button ===== */
+.open-btn {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: #1B1B1B;
+  color: #00b894;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 1100;
+  border-radius: 5px;
+  font-size: 20px;
+  transition: opacity 0.3s ease;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -250px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .open-btn {
+    display: block;
+  }
+
+  .open-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding-top: 70px;
+  }
+}
+
+@media (min-width: 769px) {
+  .open-btn {
+    display: none;
+  }
+}
+
+/* ===== Form & List ===== */
+.form-container {
+  background: #1B1B1B;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #00b894;
+  border-radius: 6px;
+  background: #131314;
+  color: white;
+}
+
+button {
+  background-color: #00b894;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #009e80;
+}
+
+.student-list, .grade-list, .attendance-list {
+  margin-top: 20px;
+}
+
+.student-item, .grade-item, .attendance-item {
+  background-color: #1B1B1B;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  border: 1px solid #00b894;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+/* ===== Grades Section ===== */
+.grade-list {
+  margin-top: 20px;
+}
+
+.grade-item {
+  background-color: #1B1B1B;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* spacing between name, inputs, and final grade */
+  border: 1px solid #00b894;
+  color: white;
+}
+
+.grade-item span {
+  min-width: 120px; /* reserve space for student name and final grade */
+}
+
+.grade-item input {
+  width: 60px;
+  padding: 6px;
+  border: 1px solid #00b894;
+  border-radius: 4px;
+  background: #131314;
+  color: white;
+  text-align: center;
+}
